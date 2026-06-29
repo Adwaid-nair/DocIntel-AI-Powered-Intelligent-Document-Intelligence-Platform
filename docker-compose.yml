@@ -1,0 +1,45 @@
+name: docintel
+version: '3.8'
+
+services:
+  db:
+    image: ankane/pgvector:latest
+    environment:
+      - POSTGRES_USER=docintel
+      - POSTGRES_PASSWORD=docintel_secret
+      - POSTGRES_DB=docintel_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://docintel:docintel_secret@db:5432/docintel_db
+      - SECRET_KEY=your-super-secret-key-change-in-prod
+      - STORAGE_PROVIDER=azure
+      # You must add GEMINI_API_KEY in your .env file
+    env_file:
+      - .env
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./backend/chroma_db:/app/chroma_db
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

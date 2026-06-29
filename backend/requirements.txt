@@ -1,0 +1,45 @@
+# Core
+fastapi==0.115.*
+uvicorn[standard]==0.34.*
+python-multipart==0.0.*
+pydantic-settings==2.*
+email-validator==2.*
+
+# Security & Authentication
+passlib[bcrypt]==1.7.*
+bcrypt==4.2.*
+PyJWT==2.10.*
+google-auth==2.35.*
+
+# Database
+sqlalchemy[asyncio]==2.*
+asyncpg==0.30.*
+alembic==1.*
+psycopg2-binary==2.9.*
+
+# Cloud Storage
+azure-storage-blob==12.*
+
+# AI / LLM
+langchain==0.3.*
+langchain-google-genai==2.*
+langchain-community==0.3.*
+google-generativeai==0.8.*
+
+# Vector Store
+chromadb==0.6.*
+
+# OCR & Document Processing
+easyocr==1.*
+pytesseract==0.3.*
+pdf2image==1.*
+pdfplumber==0.11.*
+camelot-py[cv]==0.11.*
+Pillow==11.*
+opencv-python-headless==4.*
+python-docx==1.*
+
+# Utilities
+python-dotenv==1.*
+reportlab==4.*
+aiofiles==24.*
